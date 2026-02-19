@@ -1,0 +1,62 @@
+{
+    "manifest_version": 3,
+    "name": "AI JD vs Resume Matcher",
+    "description": "Analyze how well your resume matches a job description using AI",
+    "version": "1.0.0",
+    "action": {
+        "default_popup": "index.html"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "*://*.linkedin.com/*",
+        "*://*.indeed.com/*",
+        "*://*.naukri.com/*",
+        "*://*.foundit.in/*",
+        "*://*.monster.com/*",
+        "*://*.glassdoor.com/*",
+        "*://*.internshala.com/*",
+        "*://*.shine.com/*",
+        "*://*.cutshort.io/*",
+        "*://*.hirist.com/*",
+        "*://*.timesjobs.com/*",
+        "*://*.weworkremotely.com/*",
+        "*://*.remoteok.com/*",
+        "*://*.angel.co/*",
+        "*://*.wellfound.com/*",
+        "*://*.dice.com/*",
+        "*://*.flexjobs.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.linkedin.com/*",
+                "*://*.indeed.com/*",
+                "*://*.glassdoor.com/*",
+                "*://*.monster.com/*",
+                "*://*.ziprecruiter.com/*",
+                "*://*.careerbuilder.com/*",
+                "*://*.dice.com/*",
+                "*://*.simplyhired.com/*",
+                "*://*.lever.co/*",
+                "*://*.greenhouse.io/*",
+                "*://jobs.workable.com/*"
+            ],
+            "js": [
+                "contentScript.js"
+            ]
+        }
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}
